@@ -1,0 +1,1 @@
+# Services module for Multilingual Mandi backend

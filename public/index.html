@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Multilingual Mandi</title>
+    <link rel="stylesheet" href="static/styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h2>Loading Multilingual Mandi...</h2>
+            <p>Connecting to AI services...</p>
+        </div>
+    </div>
+
+    <!-- Main App Container -->
+    <div id="app" class="app-container" style="display: none;">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo-section">
+                    <i class="fas fa-store"></i>
+                    <h1>The Multilingual Mandi</h1>
+                </div>
+                <div class="header-controls">
+                    <div class="language-selector">
+                        <i class="fas fa-globe"></i>
+                        <select id="globalLanguage" onchange="changeGlobalLanguage()">
+                            <option value="en">English</option>
+                            <option value="hi">हिंदी</option>
+                            <option value="ta">தமிழ்</option>
+                            <option value="bn">বাংলা</option>
+                        </select>
+                    </div>
+                    <button class="voice-toggle" id="voiceToggle" onclick="toggleVoiceMode()">
+                        <i class="fas fa-microphone"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="main-nav">
+            <button class="nav-btn active" onclick="showScreen('dashboard')" data-screen="dashboard">
+                <i class="fas fa-home"></i>
+                <span data-key="dashboard">Dashboard</span>
+            </button>
+            <button class="nav-btn" onclick="showScreen('priceDiscovery')" data-screen="priceDiscovery">
+                <i class="fas fa-chart-line"></i>
+                <span data-key="priceDiscovery">Price Discovery</span>
+            </button>
+            <button class="nav-btn" onclick="showScreen('negotiation')" data-screen="negotiation">
+                <i class="fas fa-handshake"></i>
+                <span data-key="negotiation">Negotiation</span>
+            </button>
+            <button class="nav-btn" onclick="showScreen('translate')" data-screen="translate">
+                <i class="fas fa-language"></i>
+                <span data-key="translate">Translate</span>
+            </button>
+        </nav>
+
+        <!-- Dashboard Screen -->
+        <div id="dashboard" class="screen active">
+            <div class="dashboard-content">
+                <div class="welcome-section">
+                    <h2 data-key="welcome">Welcome to Your AI-Powered Market Assistant</h2>
+                    <p data-key="subtitle">Bridging language barriers in Indian local markets with real-time AI assistance</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <i class="fas fa-users"></i>
+                        <div class="stat-info">
+                            <h3 id="activeUsers">1,247</h3>
+                            <p data-key="activeUsers">Active Users</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-chart-bar"></i>
+                        <div class="stat-info">
+                            <h3 id="priceQueries">15,432</h3>
+                            <p data-key="priceQueries">Price Queries Today</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-comments"></i>
+                        <div class="stat-info">
+                            <h3 id="negotiations">892</h3>
+                            <p data-key="negotiations">Negotiations Assisted</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <i class="fas fa-globe"></i>
+                        <div class="stat-info">
+                            <h3 id="languages">6</h3>
+                            <p data-key="supportedLanguages">Languages Supported</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quick-actions">
+                    <h3 data-key="quickActions">Quick Actions</h3>
+                    <div class="action-grid">
+                        <button class="action-card" onclick="showScreen('priceDiscovery')">
+                            <i class="fas fa-search-dollar"></i>
+                            <h4 data-key="checkPrices">Check Market Prices</h4>
+                            <p data-key="checkPricesDesc">Get real-time pricing for agricultural products</p>
+                        </button>
+                        <button class="action-card" onclick="showScreen('negotiation')">
+                            <i class="fas fa-balance-scale"></i>
+                            <h4 data-key="negotiateDeals">Negotiate Fair Deals</h4>
+                            <p data-key="negotiateDealsDesc">AI-powered negotiation assistance</p>
+                        </button>
+                        <button class="action-card" onclick="showScreen('translate')">
+                            <i class="fas fa-language"></i>
+                            <h4 data-key="translateText">Translate Messages</h4>
+                            <p data-key="translateTextDesc">Communicate across language barriers</p>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Price Discovery Screen -->
+        <div id="priceDiscovery" class="screen">
+            <div class="screen-header">
+                <h2><i class="fas fa-chart-line"></i> <span data-key="priceDiscovery">Price Discovery</span></h2>
+                <p data-key="priceDiscoverySubtitle">Get real-time market prices for agricultural products</p>
+            </div>
+
+            <div class="input-section">
+                <div class="input-grid">
+                    <div class="input-group">
+                        <label data-key="productName">Product Name</label>
+                        <div class="input-with-voice">
+                            <input type="text" id="productInput" placeholder="e.g., Tomato, Onion, Rice" data-key-placeholder="productPlaceholder">
+                            <button class="voice-btn" onclick="startVoiceInput('productInput')">
+                                <i class="fas fa-microphone"></i>
+                            </button>
+                        </div>
+                        <div class="suggestions" id="productSuggestions"></div>
+                    </div>
+
+                    <div class="input-group">
+                        <label data-key="location">Location</label>
+                        <select id="locationSelect">
+                            <option value="chennai">Chennai</option>
+                            <option value="mumbai">Mumbai</option>
+                            <option value="bangalore">Bangalore</option>
+                            <option value="puducherry">Puducherry</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label data-key="language">Display Language</label>
+                        <select id="priceLanguageSelect">
+                            <option value="english">English</option>
+                            <option value="hindi">हिंदी</option>
+                            <option value="tamil">தமிழ்</option>
+                            <option value="bengali">বাংলা</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="primary-btn" id="searchPricesBtn" onclick="searchPrices()">
+                    <i class="fas fa-search"></i>
+                    <span data-key="searchPrices">Search Prices</span>
+                </button>
+            </div>
+
+            <div id="priceResults" class="results-section" style="display: none;">
+                <div class="result-card">
+                    <div class="result-header">
+                        <h3 id="resultProduct">Product Name</h3>
+                        <div class="confidence-badge" id="confidenceBadge">
+                            <i class="fas fa-check-circle"></i>
+                            <span id="confidenceText">85% Confidence</span>
+                        </div>
+                    </div>
+
+                    <div class="price-display">
+                        <div class="price-main">
+                            <span class="price-label" data-key="currentPrice">Current Price Range</span>
+                            <span class="price-value" id="priceRange">₹30 - ₹40 / kg</span>
+                        </div>
+                        <div class="price-average">
+                            <span data-key="averagePrice">Average: </span>
+                            <span id="averagePrice">₹35 / kg</span>
+                        </div>
+                    </div>
+
+                    <div class="price-details">
+                        <div class="detail-row">
+                            <span data-key="sources">Data Sources:</span>
+                            <span id="priceSources">AGMARKNET, Regional Markets</span>
+                        </div>
+                        <div class="detail-row">
+                            <span data-key="lastUpdated">Last Updated:</span>
+                            <span id="lastUpdated">2 hours ago</span>
+                        </div>
+                        <div class="detail-row">
+                            <span data-key="marketTrend">Market Trend:</span>
+                            <span id="marketTrend" class="trend-positive">+5% this week</span>
+                        </div>
+                    </div>
+
+                    <div class="market-insights">
+                        <h4 data-key="marketInsights">Market Insights</h4>
+                        <div id="insightsList" class="insights-list">
+                            <!-- Dynamic insights will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Negotiation Screen -->
+        <div id="negotiation" class="screen">
+            <div class="screen-header">
+                <h2><i class="fas fa-handshake"></i> <span data-key="negotiationAssistant">Negotiation Assistant</span></h2>
+                <p data-key="negotiationSubtitle">Get AI-powered suggestions for fair price negotiations</p>
+            </div>
+
+            <div class="input-section">
+                <div class="negotiation-inputs">
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label data-key="product">Product</label>
+                            <input type="text" id="negProductInput" placeholder="e.g., Tomato">
+                        </div>
+                        <div class="input-group">
+                            <label data-key="location">Location</label>
+                            <select id="negLocationSelect">
+                                <option value="chennai">Chennai</option>
+                                <option value="mumbai">Mumbai</option>
+                                <option value="bangalore">Bangalore</option>
+                                <option value="puducherry">Puducherry</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="price-inputs">
+                        <div class="input-group">
+                            <label data-key="buyerOffer">Buyer's Offer (₹)</label>
+                            <input type="number" id="buyerOfferInput" placeholder="25" min="0" step="0.5">
+                        </div>
+                        <div class="vs-divider">
+                            <span>VS</span>
+                        </div>
+                        <div class="input-group">
+                            <label data-key="vendorPrice">Vendor's Expected Price (₹)</label>
+                            <input type="number" id="vendorPriceInput" placeholder="40" min="0" step="0.5">
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label data-key="negotiationLanguage">Negotiation Language</label>
+                        <select id="negotiationLanguageSelect">
+                            <option value="english">English</option>
+                            <option value="hindi">हिंदी</option>
+                            <option value="tamil">தமிழ்</option>
+                            <option value="bengali">বাংলা</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button class="primary-btn" id="generateSuggestionsBtn" onclick="generateNegotiationSuggestions()">
+                    <i class="fas fa-brain"></i>
+                    <span data-key="generateSuggestions">Generate AI Suggestions</span>
+                </button>
+            </div>
+
+            <div id="negotiationResults" class="results-section" style="display: none;">
+                <div class="negotiation-summary">
+                    <div class="summary-card">
+                        <h4 data-key="fairPrice">AI Recommended Fair Price</h4>
+                        <div class="fair-price" id="fairPriceDisplay">₹32 / kg</div>
+                        <div class="fairness-score">
+                            <span data-key="fairnessScore">Fairness Score: </span>
+                            <span id="fairnessScore">85/100</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="suggestions-grid">
+                    <div class="suggestion-card buyer-card">
+                        <div class="card-header">
+                            <i class="fas fa-user"></i>
+                            <h4 data-key="forBuyer">For Buyer</h4>
+                        </div>
+                        <div class="suggestion-content" id="buyerSuggestion">
+                            <!-- AI suggestion for buyer -->
+                        </div>
+                    </div>
+
+                    <div class="suggestion-card vendor-card">
+                        <div class="card-header">
+                            <i class="fas fa-store"></i>
+                            <h4 data-key="forVendor">For Vendor</h4>
+                        </div>
+                        <div class="suggestion-content" id="vendorSuggestion">
+                            <!-- AI suggestion for vendor -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="negotiation-tips">
+                    <h4 data-key="negotiationTips">Negotiation Tips</h4>
+                    <div id="tipsList" class="tips-list">
+                        <!-- Dynamic tips will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Translation Screen -->
+        <div id="translate" class="screen">
+            <div class="screen-header">
+                <h2><i class="fas fa-language"></i> <span data-key="translator">Translator</span></h2>
+                <p data-key="translatorSubtitle">Translate text between Indian languages for better communication</p>
+            </div>
+
+            <div class="translation-container">
+                <div class="translation-input">
+                    <div class="input-header">
+                        <label data-key="sourceText">Source Text</label>
+                        <select id="sourceLanguage">
+                            <option value="auto">Auto-detect</option>
+                            <option value="english">English</option>
+                            <option value="hindi">हिंदी</option>
+                            <option value="tamil">தமிழ்</option>
+                            <option value="bengali">বাংলা</option>
+                        </select>
+                    </div>
+                    <div class="textarea-with-voice">
+                        <textarea id="sourceTextArea" placeholder="Enter text to translate..." rows="6"></textarea>
+                        <button class="voice-btn" onclick="startVoiceInput('sourceTextArea')">
+                            <i class="fas fa-microphone"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="translation-controls">
+                    <button class="swap-btn" onclick="swapLanguages()">
+                        <i class="fas fa-exchange-alt"></i>
+                    </button>
+                    <button class="translate-btn" onclick="translateText()">
+                        <i class="fas fa-arrow-right"></i>
+                        <span data-key="translate">Translate</span>
+                    </button>
+                </div>
+
+                <div class="translation-output">
+                    <div class="input-header">
+                        <label data-key="translatedText">Translated Text</label>
+                        <select id="targetLanguage">
+                            <option value="english">English</option>
+                            <option value="hindi">हिंदी</option>
+                            <option value="tamil">தமிழ்</option>
+                            <option value="bengali">বাংলা</option>
+                        </select>
+                    </div>
+                    <div class="textarea-with-controls">
+                        <textarea id="targetTextArea" placeholder="Translation will appear here..." rows="6" readonly></textarea>
+                        <div class="output-controls">
+                            <button class="control-btn" onclick="speakText('targetTextArea')">
+                                <i class="fas fa-volume-up"></i>
+                            </button>
+                            <button class="control-btn" onclick="copyText('targetTextArea')">
+                                <i class="fas fa-copy"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="translation-history">
+                <h4 data-key="recentTranslations">Recent Translations</h4>
+                <div id="translationHistory" class="history-list">
+                    <!-- Recent translations will be populated here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="static/app.js"></script>
+</body>
+</html>
